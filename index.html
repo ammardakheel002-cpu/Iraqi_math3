@@ -1,0 +1,1804 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>لعبة الرياضيات – المتوسطة (العراق) | مسابقات ومراحل</title>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1a2d;
+      --panel2:#101f38;
+      --text:#e9eefc;
+      --muted:#a9b3d1;
+      --good:#18c08a;
+      --bad:#ff5b6e;
+      --warn:#ffcc66;
+      --accent:#7aa7ff;
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 20% 10%, #12254a 0%, var(--bg) 55%, #070b14 100%);
+      color:var(--text);
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .app{max-width:1180px;margin:0 auto;padding:18px;display:grid;gap:14px}
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding:14px 14px;
+      box-shadow: var(--shadow);
+      flex-wrap:wrap;
+    }
+    .brand{display:flex; align-items:center; gap:12px; flex: 1 1 420px;}
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      background: conic-gradient(from 190deg, var(--accent), #8b5cff, #35d6ff, var(--accent));
+      box-shadow: 0 10px 30px rgba(122,167,255,.28);
+    }
+    .brand h1{font-size:16px; margin:0; letter-spacing:.2px;}
+    .brand p{margin:0; font-size:12px; color:var(--muted); line-height:1.6;}
+
+    .top-actions{
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center; justify-content:flex-end;
+      flex: 1 1 600px;
+    }
+    .pill{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      border-radius:999px;
+      padding:10px 12px;
+      display:flex; gap:10px; align-items:center;
+      font-size:12px; color:var(--muted);
+      user-select:none;
+      flex-wrap:wrap;
+    }
+    .pill b{color:var(--text); font-weight:700}
+
+    .btn{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      transition:.15s transform ease, .15s background ease, .15s border ease;
+      font-weight:650;
+      user-select:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      text-decoration:none;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.08);}
+    .btn:active{transform: translateY(0px) scale(.99);}
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(122,167,255,.22), rgba(122,167,255,.10));
+      border-color: rgba(122,167,255,.40);
+    }
+    .btn.good{
+      background: linear-gradient(180deg, rgba(24,192,138,.22), rgba(24,192,138,.08));
+      border-color: rgba(24,192,138,.45);
+    }
+    .btn.bad{
+      background: linear-gradient(180deg, rgba(255,91,110,.22), rgba(255,91,110,.08));
+      border-color: rgba(255,91,110,.45);
+    }
+    .btn.warn{
+      background: linear-gradient(180deg, rgba(255,204,102,.22), rgba(255,204,102,.08));
+      border-color: rgba(255,204,102,.45);
+    }
+    .btn:disabled{opacity:.55; cursor:not-allowed; transform:none;}
+
+    .contactbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+
+    .grid{display:grid;gap:14px;grid-template-columns:1.1fr .9fr;align-items:start}
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr;} }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:14px;
+    }
+    .card h2{margin:0 0 8px 0; font-size:15px;}
+    .sub{color:var(--muted); font-size:12px; margin:0 0 10px 0; line-height:1.6;}
+
+    .section-title{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px; margin:0 0 10px 0; flex-wrap:wrap;
+    }
+    .section-title h2{margin:0; font-size:15px;}
+    .hint{color:var(--muted); font-size:12px; margin:0;}
+
+    .stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    @media (max-width: 650px){ .stage-grid{grid-template-columns: repeat(2, minmax(0, 1fr));} }
+
+    .stage{
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      cursor:pointer;
+      transition:.15s transform ease, .15s background ease, .15s border ease;
+      min-height:98px;
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .stage:hover{transform: translateY(-2px); background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.16);}
+    .stage.locked{opacity:.55; cursor:not-allowed; filter:saturate(.75);}
+    .stage .name{font-weight:900; font-size:13px;}
+    .stage .meta{font-size:12px; color:var(--muted); line-height:1.4;}
+
+    .badge{
+      font-size:11px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color:var(--text);
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      white-space:nowrap;
+    }
+    .badge.good{border-color: rgba(24,192,138,.45); color: #c7ffe9;}
+    .badge.warn{border-color: rgba(255,204,102,.45); color: #ffe9b7;}
+    .badge.lock{border-color: rgba(255,255,255,.14); color: var(--muted);}
+
+    /* الشارة فوق المربع */
+    .stage-wrap{position:relative; overflow:visible;}
+    .badge.stage-badge{
+      position:absolute !important;
+      top:-10px !important;
+      inset-inline-start: 12px;
+      z-index: 3;
+      pointer-events:none;
+    }
+
+    .progress{
+      height:10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.07);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(122,167,255,.9), rgba(24,192,138,.9));
+      transition: width .25s ease;
+    }
+
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .kv{
+      display:flex; gap:8px; align-items:center;
+      padding:8px 10px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      background: rgba(255,255,255,.04);
+      font-size:12px;
+      color:var(--muted);
+    }
+    .kv b{color:var(--text); font-weight:900}
+    .divider{height:1px; background: rgba(255,255,255,.08); margin:10px 0;}
+
+    .qbox{display:grid; gap:10px;}
+    .qprompt{font-size:18px; font-weight:950; line-height:1.7; margin:0;}
+    .input-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    input[type="text"]{
+      flex:1; min-width:240px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.20);
+      color:var(--text);
+      outline:none;
+      font-size:16px;
+    }
+    input[type="text"]::placeholder{color: rgba(255,255,255,.45);}
+
+    .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    @media (max-width: 520px){ .choices{grid-template-columns:1fr;} }
+    .choice{
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      cursor:pointer;
+      transition: .12s ease;
+      font-weight:900;
+      text-align:center;
+      user-select:none;
+      line-height:1.6;
+    }
+    .choice:hover{background: rgba(255,255,255,.07); transform: translateY(-1px);}
+    .choice.selected{border-color: rgba(122,167,255,.55); background: rgba(122,167,255,.12);}
+
+    .feedback{
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      line-height:1.8;
+      font-size:13px;
+      color:var(--muted);
+      white-space: pre-line;
+    }
+    .feedback.good{border-color: rgba(24,192,138,.45); color:#d7ffef;}
+    .feedback.bad{border-color: rgba(255,91,110,.45); color:#ffe0e5;}
+
+    .teacher{display:grid; gap:10px; grid-template-columns:1fr;}
+    .teach-item{
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    .teach-item h3{margin:0 0 6px 0; font-size:13px;}
+    .teach-item p, .teach-item li{
+      margin:0;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.8;
+    }
+    .teach-item ul{margin:6px 0 0 0; padding:0 18px 0 0;}
+    .teach-item .small{font-size:11px; opacity:.95}
+
+    .toggle{display:flex; gap:10px; align-items:center; user-select:none;}
+    .toggle input{width:18px; height:18px;}
+    .timer{
+      font-variant-numeric: tabular-nums;
+      padding:8px 10px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .toast{
+      position:fixed;
+      bottom:14px;
+      right:14px;
+      max-width:360px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(15,26,45,.92);
+      box-shadow: var(--shadow);
+      color:var(--text);
+      display:none;
+      z-index:10;
+      line-height:1.6;
+      font-size:13px;
+    }
+
+    .modal{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal .box{
+      width: min(980px, 100%);
+      max-height: min(82vh, 760px);
+      overflow:auto;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+    .modal .head{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      position: sticky; top: 0;
+      background: rgba(15,26,45,.92);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px;
+      padding: 10px 12px;
+      backdrop-filter: blur(8px);
+      z-index: 1;
+    }
+    .modal .head h3{margin:0;font-size:14px}
+    .mlist{display:grid;gap:10px;margin-top:12px}
+    .mitem{
+      padding:12px;border-radius:18px;border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+    }
+    .mitem .meta{font-size:12px;color: var(--muted);margin-bottom:6px;line-height:1.6}
+    .mitem .q{font-weight:950;font-size:14px;line-height:1.8;margin:0 0 8px 0}
+    .mitem .ans{
+      color:#d7ffef;border:1px solid rgba(24,192,138,.35);
+      background: rgba(24,192,138,.10);padding:10px;border-radius:14px;
+      font-size:13px;line-height:1.8;
+    }
+    .tag{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      font-size:12px;color:var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>لعبة الرياضيات – المرحلة المتوسطة (العراق)</h1>
+          <p>مسابقات + مراحل + شرح علمي حديث (هدف/قاعدة/أمثلة/تلميح/تغذية راجعة) + حفظ التقدم</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="pill" title="يُحفظ محليًا على هذا الجهاز">
+          المرحلة: <b id="uiGrade">—</b> • الوحدة: <b id="uiStage">—</b>
+        </div>
+        <div class="pill">
+          نقاطك: <b id="uiScore">0</b> • إجابات صحيحة: <b id="uiCorrect">0</b>
+        </div>
+
+        <!-- رابط مكتب التفوق + الهاتف (مثل السابق) -->
+        <div class="contactbar">
+          <a class="btn primary" href="https://www.facebook.com/share/17yMH141Mp/" target="_blank" rel="noopener noreferrer">
+            🔗 مكتب التفوق (فيسبوك)
+          </a>
+          <a class="btn" href="tel:07701246690">
+            📞 07701246690
+          </a>
+        </div>
+
+        <button class="btn" id="btnHome">الرئيسية</button>
+        <button class="btn" id="btnMistakes">أخطائي</button>
+        <button class="btn warn" id="btnReset">إعادة ضبط التقدم</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT -->
+      <div class="card" id="screenMain">
+        <div class="section-title">
+          <h2>اختر الصف المتوسط ثم اختر وحدة/مرحلة (مربع)</h2>
+          <p class="hint">كل وحدة تولّد أسئلة كثيرة تلقائيًا (كل مرة أسئلة مختلفة).</p>
+        </div>
+
+        <div class="row" style="margin-bottom:10px">
+          <div class="kv">اختر الصف:</div>
+          <button class="btn primary" data-grade="7">الأول متوسط</button>
+          <button class="btn primary" data-grade="8">الثاني متوسط</button>
+          <button class="btn primary" data-grade="9">الثالث متوسط</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-title">
+          <h2 id="stagesTitle">الوحدات/المراحل</h2>
+          <div class="row">
+            <label class="toggle" title="وضع مسابقة بزمن (اختياري)">
+              <input type="checkbox" id="toggleChallenge" />
+              <span class="kv"><b>وضع التحدي</b> (75 ثانية/سؤال)</span>
+            </label>
+            <span class="tag" title="أسلوب تعليمي حديث">🧠 تكرار متباعد + تغذية راجعة + أمثلة</span>
+          </div>
+        </div>
+
+        <div class="stage-grid" id="stageGrid" aria-live="polite"></div>
+
+        <div class="divider"></div>
+        <p class="sub">
+          ✅ قواعد اللعب: لديك <b>3 محاولات</b> لكل سؤال. بعد 3 محاولات يظهر زر <b>تغيير السؤال</b> تلقائيًا.
+          التقدم يُحفظ تلقائيًا على الجهاز.
+        </p>
+      </div>
+
+      <div class="card" id="screenGame" style="display:none">
+        <div class="section-title">
+          <h2>سؤال الوحدة</h2>
+          <div class="row">
+            <span class="timer" id="timerBox" style="display:none">⏱️ الوقت: <b id="timer">75</b> ث</span>
+            <button class="btn" id="btnBackStages">العودة للوحدات</button>
+          </div>
+        </div>
+
+        <div class="row" style="margin-bottom:10px">
+          <div class="kv">المحاولات: <b id="uiAttempts">3</b></div>
+          <div class="kv">هذا السؤال: <b id="uiQuestionNum">1</b></div>
+          <div class="kv">تقدم الوحدة: <b id="uiStageProgress">0%</b></div>
+        </div>
+
+        <div class="progress" aria-label="تقدم الوحدة">
+          <div class="bar" id="stageProgressBar"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="qbox">
+          <p class="qprompt" id="qPrompt">—</p>
+
+          <div id="mcqBox" style="display:none">
+            <div class="choices" id="choices"></div>
+          </div>
+
+          <div id="inputBox" class="input-row" style="display:none">
+            <input type="text" id="answerInput" placeholder="اكتب الإجابة (مثال: -3 أو 2/5 أو 1.75)" autocomplete="off" />
+            <button class="btn good" id="btnCheck">تحقق</button>
+          </div>
+
+          <div class="row" id="mcqActions" style="display:none">
+            <button class="btn good" id="btnCheckMCQ">تحقق</button>
+          </div>
+
+          <div class="row">
+            <button class="btn warn" id="btnHint">إظهار/إخفاء التلميح</button>
+            <button class="btn" id="btnNext" disabled>السؤال التالي</button>
+            <button class="btn bad" id="btnChange" disabled>تغيير السؤال</button>
+          </div>
+
+          <div class="feedback" id="feedbackBox" style="display:none">—</div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="card">
+        <div class="section-title">
+          <h2>الشرح العلمي المبسط (للسؤال الحالي)</h2>
+          <p class="hint">يتغير حسب الصف والوحدة والسؤال</p>
+        </div>
+        <div class="teacher">
+          <div class="teach-item">
+            <h3>🎯 هدف الدرس</h3>
+            <p id="tObjective">اختر صفًا ووحدة لبدء اللعب.</p>
+          </div>
+          <div class="teach-item">
+            <h3>📌 القاعدة/الفكرة</h3>
+            <p id="tRule">—</p>
+          </div>
+          <div class="teach-item">
+            <h3>🧩 أمثلة (محلولة)</h3>
+            <ul id="tExamples"></ul>
+            <p class="small" id="tExamplesNote"></p>
+          </div>
+          <div class="teach-item" id="hintPanel" style="display:none">
+            <h3>💡 تلميح</h3>
+            <p id="tHint">—</p>
+          </div>
+          <div class="teach-item">
+            <h3>🗣️ تغذية راجعة</h3>
+            <p id="tFeedbackGuide">ستظهر بعد الإجابة.</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <p class="sub">
+          ✍️ يمكنك إضافة وحدات جديدة أو زيادة الأسئلة من قسم <b>CURRICULUM</b> داخل الكود.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: أخطائي -->
+  <div class="modal" id="mistakeModal" aria-hidden="true">
+    <div class="box">
+      <div class="head">
+        <h3>📌 مراجعة أخطائي</h3>
+        <div class="row">
+          <button class="btn warn" id="btnClearMistakes">مسح الأخطاء</button>
+          <button class="btn" id="btnCloseMistakes">إغلاق</button>
+        </div>
+      </div>
+
+      <p class="sub" style="margin:12px 6px 0 6px">
+        هنا تظهر آخر الأسئلة التي وصلت فيها إلى 3 محاولات. راجعها لتتقنها بسرعة.
+      </p>
+
+      <div class="mlist" id="mistakesList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const STORAGE_KEY = "IRAQ_MATH_MIDDLE_PROGRESS_V1";
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  const toastEl = $("#toast");
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.style.display = "block";
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(()=> toastEl.style.display="none", 2600);
+  }
+
+  // أرقام عربية/فارسية → إنكليزية
+  function normalizeDigits(s){
+    if (typeof s !== "string") return s;
+    const map = {
+      "٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9",
+      "۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9",
+      "٫":".","،":".","−":"-","–":"-","—":"-"
+    };
+    return s.replace(/[٠-٩۰-۹٫،−–—]/g, ch => map[ch] ?? ch).trim();
+  }
+  function randInt(min, max){ return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; }
+  function simplifyFraction(n, d){
+    if (d === 0) return {n, d};
+    const g = gcd(n,d);
+    n/=g; d/=g;
+    if (d < 0){ d*=-1; n*=-1; }
+    return {n, d};
+  }
+  function fracToString(n,d){
+    const s = simplifyFraction(n,d);
+    if (s.d === 1) return String(s.n);
+    return `${s.n}/${s.d}`;
+  }
+  function parseFraction(str){
+    const s = normalizeDigits(str);
+    if (!s) return null;
+    if (s.includes("/")){
+      const [a,b] = s.split("/").map(x=>x.trim());
+      const n = Number(a), d = Number(b);
+      if (!Number.isFinite(n) || !Number.isFinite(d) || d===0) return null;
+      return simplifyFraction(n,d);
+    }
+    const n = Number(s);
+    if (!Number.isFinite(n)) return null;
+    return {n, d:1};
+  }
+  function equalFractions(f1, f2){
+    const a = simplifyFraction(f1.n,f1.d);
+    const b = simplifyFraction(f2.n,f2.d);
+    return a.n === b.n && a.d === b.d;
+  }
+
+  function makeInputQ(prompt, correctAnswer, objectiveTitle, rule, examples, hint, okFeedback, badFeedback){
+    return { kind:"input", prompt, answer:String(correctAnswer), objectiveTitle, rule, examples, hint, okFeedback, badFeedback };
+  }
+  function makeMCQQ(prompt, correctAnswer, choices, objectiveTitle, rule, examples, hint, okFeedback, badFeedback){
+    return { kind:"mcq", prompt, answer:String(correctAnswer), choices:choices.map(String), objectiveTitle, rule, examples, hint, okFeedback, badFeedback };
+  }
+  function makeNumericChoices(correct, count=4){
+    const c = Number(correct);
+    const set = new Set([c]);
+    let tries=0;
+    while(set.size < count && tries<200){
+      tries++;
+      const delta = randInt(-12, 12);
+      let v = c + delta;
+      if(!Number.isFinite(v)) continue;
+      set.add(v);
+    }
+    return shuffle(Array.from(set)).map(String);
+  }
+  function makeDecimalChoices(correct, count=4, fixed=2){
+    const c = Number(correct);
+    const set = new Set([Number(c.toFixed(fixed))]);
+    let tries=0;
+    while(set.size < count && tries<200){
+      tries++;
+      const delta = randInt(-10,10)/10;
+      let v = Number((c + delta).toFixed(fixed));
+      set.add(v);
+    }
+    return shuffle(Array.from(set)).map(v => Number(v).toFixed(fixed));
+  }
+
+  // تحقق أعداد/كسور/عشري
+  function isAnswerCorrect(expected, userStr){
+    const exp = String(expected);
+    const usr = normalizeDigits(userStr);
+
+    if(exp.includes("/")){
+      const fExp = parseFraction(exp);
+      const fUser = parseFraction(usr);
+      if(!fExp || !fUser) return false;
+      return equalFractions(fExp, fUser);
+    }
+    if(exp.includes(".")){
+      const u = Number(usr);
+      const e = Number(exp);
+      if(!Number.isFinite(u) || !Number.isFinite(e)) return false;
+      return Math.abs(u - e) < 1e-9;
+    }
+    const u = Number(usr);
+    const e = Number(exp);
+    if(!Number.isFinite(u) || !Number.isFinite(e)) return false;
+    return u === e;
+  }
+
+  /* ========= CURRICULUM (المتوسطة) =========
+     الصفوف: 7 (أول متوسط) ، 8 (ثاني متوسط) ، 9 (ثالث متوسط)
+     ملاحظة: الأسئلة توليدية وتمثل موضوعات شائعة في المنهج (يمكنك تعديلها/توسيعها بسهولة).
+  */
+  const CURRICULUM = {
+    7: { name:"الأول متوسط", stages:[] },
+    8: { name:"الثاني متوسط", stages:[] },
+    9: { name:"الثالث متوسط", stages:[] },
+  };
+
+  /* ===== أول متوسط (7) ===== */
+  CURRICULUM[7].stages = [
+    {
+      id:"7-1",
+      title:"الأعداد الصحيحة (جمع/طرح) + خط الأعداد",
+      objective:"إتقان جمع وطرح الأعداد الصحيحة وفهمها على خط الأعداد.",
+      rule:"جمع عدد سالب يعني الرجوع لليسار، وجمع موجب يعني التقدم لليمين. الطرح = جمع المعكوس.",
+      examples:[
+        "(-3) + 5 = 2",
+        "7 + (-9) = -2",
+        "6 − (-4) = 10 (لأن طرح سالب = جمع موجب)"
+      ],
+      hint:"حوّل الطرح إلى جمع: a − b = a + (−b).",
+      gen: ()=>{
+        const mode = randInt(1,2);
+        const a = randInt(-12,12);
+        const b = randInt(-12,12);
+        if(mode===1){
+          const ans = a + b;
+          const choices = makeNumericChoices(ans, 4);
+          return makeMCQQ(
+            `احسب: (${a}) + (${b}) = ؟`,
+            String(ans),
+            choices,
+            "الأعداد الصحيحة",
+            "نجمع باتجاه خط الأعداد: الموجب يمين، السالب يسار.",
+            ["(-2)+6=4","5+(-7)=-2"],
+            "اجمع الإشارات: إذا مختلفتين اطرح القيم وخذ إشارة الأكبر قيمةً مطلقة.",
+            "أحسنت ✅",
+            "جرّب التفكير بالقيم المطلقة والإشارة."
+          );
+        } else {
+          const ans = a - b;
+          return makeInputQ(
+            `احسب: (${a}) − (${b}) = ؟`,
+            String(ans),
+            "طرح الأعداد الصحيحة",
+            "الطرح = جمع المعكوس: a − b = a + (−b).",
+            ["6 − (-4)=10","(-3) − 5 = -8"],
+            "غيّر الطرح إلى جمع ثم احسب.",
+            "ممتاز ✅",
+            "انتبه: طرح السالب يعني جمع."
+          );
+        }
+      }
+    },
+    {
+      id:"7-2",
+      title:"الكسور الاعتيادية والعمليات (تبسيط/جمع/طرح)",
+      objective:"تبسيط الكسور وجمع/طرح الكسور مع توحيد المقامات.",
+      rule:"لجمع كسور مختلفة المقام: نوحّد المقام (م.م.أ) ثم نجمع البسوط ونبسط.",
+      examples:[
+        "1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2",
+        "5/8 − 1/4 = 5/8 − 2/8 = 3/8"
+      ],
+      hint:"ابحث عن المقام المشترك الأصغر ثم حول كل كسر له.",
+      gen: ()=>{
+        const d1 = randInt(2,9);
+        const d2 = randInt(2,9);
+        const n1 = randInt(1,d1-1);
+        const n2 = randInt(1,d2-1);
+        const isAdd = randInt(0,1)===1;
+
+        const lcm = (a,b)=> (a*b)/gcd(a,b);
+        const D = lcm(d1,d2);
+        const aN = n1*(D/d1);
+        const bN = n2*(D/d2);
+
+        const resN = isAdd ? (aN+bN) : (aN-bN);
+        const res = simplifyFraction(resN, D);
+        const ans = fracToString(res.n,res.d);
+        const op = isAdd ? "+" : "−";
+
+        // تأكد لا نعمل طرح يعطي سالب للطلاب هنا (نبسطها لتكون إيجابية غالبًا)
+        if(!isAdd && resN < 0){
+          return makeInputQ(
+            `احسب: ${n2}/${d2} − ${n1}/${d1} = ؟ (مبسّط)`,
+            fracToString(simplifyFraction(bN-aN,D).n, simplifyFraction(bN-aN,D).d),
+            "طرح الكسور (توحيد المقام)",
+            "نوحّد المقام ثم نطرح البسطين.",
+            ["5/8 − 1/4 = 3/8","2/3 − 1/6 = 3/6 = 1/2"],
+            "حوّل كل كسر للمقام المشترك ثم اطرح.",
+            "صحيح ✅",
+            "بعد التوحيد يصبح الأمر بسيطًا."
+          );
+        }
+
+        return makeInputQ(
+          `احسب: ${n1}/${d1} ${op} ${n2}/${d2} = ؟ (مبسّط)`,
+          ans,
+          "عمليات على الكسور",
+          "لتوحيد المقام نستخدم م.م.أ للمقامين ثم نجمع/نطرح البسطين.",
+          ["1/3 + 1/6 = 1/2","5/8 − 1/4 = 3/8"],
+          "اجعل المقامين متساويين أولًا.",
+          "أحسنت ✅",
+          "تأكد من التبسيط النهائي."
+        );
+      }
+    },
+    {
+      id:"7-3",
+      title:"النسبة والتناسب (مقدمة) + معدل السرعة",
+      objective:"فهم النسبة والتناسب وحل مسائل بسيطة (سرعة/سعر/كمية).",
+      rule:"إذا كان a/b = c/d فهذا تناسب. السرعة = المسافة ÷ الزمن.",
+      examples:[
+        "إذا 2 كغم ثمنها 6000 → 1 كغم = 3000",
+        "سرعة 120 كم خلال 2 ساعة = 60 كم/ساعة"
+      ],
+      hint:"في التناسب: استخدم الضرب التبادلي.",
+      gen: ()=>{
+        const mode = randInt(1,2);
+        if(mode===1){
+          const kg = randInt(2,6);
+          const pricePer = randInt(1500, 6000);
+          const total = kg*pricePer;
+          const askKg = randInt(1, kg-1);
+          const ans = askKg*pricePer;
+          return makeMCQQ(
+            `إذا كان ثمن ${kg} كغم = ${total} دينار، فكم ثمن ${askKg} كغم؟`,
+            String(ans),
+            makeNumericChoices(ans, 4),
+            "النسبة في مسائل السعر",
+            "الثمن يتناسب طرديًا مع الكمية: ثمن 1 كغم = المجموع ÷ الكمية.",
+            ["3 كغم=9000 → 1 كغم=3000","5 كغم=25000 → 1 كغم=5000"],
+            "احسب ثمن 1 كغم ثم اضرب بعدد الكيلوغرامات المطلوبة.",
+            "ممتاز ✅",
+            "تأكد من خطوة (قسمة ثم ضرب)."
+          );
+        } else {
+          const dist = randInt(40, 240);
+          const time = randInt(1, 4);
+          const ans = dist / time;
+          return makeInputQ(
+            `قطع باص مسافة ${dist} كم خلال ${time} ساعة. ما سرعته (كم/ساعة)؟`,
+            String(ans),
+            "معدل السرعة",
+            "السرعة = المسافة ÷ الزمن.",
+            ["120 كم خلال 2 ساعة = 60 كم/ساعة","90 كم خلال 3 ساعات = 30 كم/ساعة"],
+            "اقسم المسافة على الزمن.",
+            "أحسنت ✅",
+            "راجع عملية القسمة."
+          );
+        }
+      }
+    },
+    {
+      id:"7-4",
+      title:"الهندسة: المحيط والمساحة (مستطيل/مثلث) + وحدات",
+      objective:"حساب محيط ومساحة أشكال أساسية مع الوحدات.",
+      rule:"محيط المستطيل = 2(ط+ع). مساحة المستطيل = ط×ع. مساحة المثلث = (القاعدة×الارتفاع)/2.",
+      examples:[
+        "مستطيل 8×3: المحيط 22، المساحة 24",
+        "مثلث قاعدته 10 وارتفاعه 6: المساحة 30"
+      ],
+      hint:"تحقق من الوحدة: سم² للمساحة وسم للمحيط.",
+      gen: ()=>{
+        const mode = randInt(1,2);
+        if(mode===1){
+          const L = randInt(4,18);
+          const W = randInt(3,15);
+          const ans = 2*(L+W);
+          return makeMCQQ(
+            `محيط مستطيل طوله ${L} سم وعرضه ${W} سم يساوي:`,
+            String(ans),
+            makeNumericChoices(ans, 4),
+            "محيط المستطيل",
+            "المحيط = 2(الطول + العرض).",
+            ["ط=8 ع=3 → المحيط=22","ط=10 ع=5 → المحيط=30"],
+            "اجمع الطول والعرض ثم اضرب في 2.",
+            "صحيح ✅",
+            "لا تنسَ الضرب في 2."
+          );
+        } else {
+          const b = randInt(6,20);
+          const h = randInt(4,16);
+          const ans = (b*h)/2;
+          return makeInputQ(
+            `مساحة مثلث قاعدته ${b} سم وارتفاعه ${h} سم تساوي:`,
+            String(ans),
+            "مساحة المثلث",
+            "المساحة = (القاعدة × الارتفاع) ÷ 2.",
+            ["10×6÷2=30","12×5÷2=30"],
+            "اضرب ثم اقسم على 2.",
+            "ممتاز ✅",
+            "تحقق: هل قسمتها على 2؟"
+          );
+        }
+      }
+    }
+  ];
+
+  /* ===== ثاني متوسط (8) ===== */
+  CURRICULUM[8].stages = [
+    {
+      id:"8-1",
+      title:"الأسس والجذور (مقدمة) + قوانين الأسس",
+      objective:"فهم معنى الأسس وتطبيق قوانينها الأساسية.",
+      rule:"a^m × a^n = a^(m+n) ، a^m ÷ a^n = a^(m−n) (لنفس الأساس).",
+      examples:["2^3=8","2^3×2^2=2^5=32","3^4÷3^2=3^2=9"],
+      hint:"نفس الأساس؟ إذن نجمع/نطرح الأسس.",
+      gen: ()=>{
+        const base = randInt(2,5);
+        const m = randInt(2,6);
+        const n = randInt(1, m);
+        const mode = randInt(1,2);
+        if(mode===1){
+          const ansPow = m+n;
+          const choices = shuffle([`${base}^${ansPow}`, `${base}^${m-n}`, `${base}^${m*n}`, `${base}^${m}`]);
+          return makeMCQQ(
+            `بسّط: ${base}^${m} × ${base}^${n} = ؟`,
+            `${base}^${ansPow}`,
+            choices,
+            "قوانين الأسس (الضرب)",
+            "عند ضرب نفس الأساس: نجمع الأسس.",
+            ["2^3×2^2=2^5","5^4×5^1=5^5"],
+            "اجمع الأسس فقط لأن الأساس نفسه.",
+            "أحسنت ✅",
+            "لا تغيّر الأساس."
+          );
+        } else {
+          const ansPow = m-n;
+          const choices = shuffle([`${base}^${ansPow}`, `${base}^${m+n}`, `${base}^${n-m}`, `${base}^${m}`]);
+          return makeMCQQ(
+            `بسّط: ${base}^${m} ÷ ${base}^${n} = ؟`,
+            `${base}^${ansPow}`,
+            choices,
+            "قوانين الأسس (القسمة)",
+            "عند قسمة نفس الأساس: نطرح الأسس.",
+            ["3^4÷3^2=3^2","2^5÷2^3=2^2"],
+            "اطرح الأسس (m−n).",
+            "صحيح ✅",
+            "تأكد أن m أكبر من n هنا."
+          );
+        }
+      }
+    },
+    {
+      id:"8-2",
+      title:"المعادلات الخطية (مجهول واحد) + خطوات الحل",
+      objective:"حل معادلات خطية من خطوة أو خطوتين واختبار الحل.",
+      rule:"ننقل الحدود: نجمع/نطرح ثم نقسم/نضرب لعزل x.",
+      examples:["x+7=12 → x=5","3x=18 → x=6","2x−4=10 → x=7"],
+      hint:"ابدأ بإزالة الجمع/الطرح ثم الضرب/القسمة.",
+      gen: ()=>{
+        const mode = randInt(1,3);
+        if(mode===1){
+          const x = randInt(-10,10);
+          const k = randInt(-12,12);
+          const b = x + k;
+          return makeInputQ(
+            `حل المعادلة: x ${k>=0?"+":"−"} ${Math.abs(k)} = ${b}`,
+            String(x),
+            "حل معادلة خطية (خطوة واحدة)",
+            "إذا x + a = b إذن x = b − a.",
+            ["x+5=11 → x=6","x−3=7 → x=10"],
+            "انقل العدد للطرف الآخر بعكس الإشارة.",
+            "ممتاز ✅",
+            "اختبر بالتعويض."
+          );
+        }
+        if(mode===2){
+          const x = randInt(-10,10);
+          const a = randInt(2,9);
+          const b = a*x;
+          return makeInputQ(
+            `حل المعادلة: ${a}x = ${b}`,
+            String(x),
+            "حل معادلة (قسمة)",
+            "إذا ax=b إذن x=b÷a.",
+            ["4x=20 → x=5","7x=−14 → x=−2"],
+            "اقسم الطرفين على a.",
+            "أحسنت ✅",
+            "انتبه لإشارة الناتج."
+          );
+        }
+        // خطوتين: ax + c = d
+        const x = randInt(-8,8);
+        const a = randInt(2,7);
+        const c = randInt(-10,10);
+        const d = a*x + c;
+        return makeInputQ(
+          `حل المعادلة: ${a}x ${c>=0?"+":"−"} ${Math.abs(c)} = ${d}`,
+          String(x),
+          "حل معادلة (خطوتين)",
+          "ننقل الثابت ثم نقسم على معامل x.",
+          ["2x+4=10 → x=3","5x−5=0 → x=1"],
+          "أولاً انقل الثابت، ثانياً اقسم على المعامل.",
+          "صحيح ✅",
+          "رتّب الخطوات لتجنب الأخطاء."
+        );
+      }
+    },
+    {
+      id:"8-3",
+      title:"التحليل لعوامل (مشترك/تجميع بسيط)",
+      objective:"تفكيك عبارة جبرية إلى عوامل باستخدام العامل المشترك.",
+      rule:"إذا ab + ac = a(b + c).",
+      examples:["6x+9 = 3(2x+3)","4x^2+8x = 4x(x+2)"],
+      hint:"ابحث عن أكبر عامل مشترك للأعداد والمتغيرات.",
+      gen: ()=>{
+        const mode = randInt(1,2);
+        if(mode===1){
+          const g = randInt(2,6);
+          const a = randInt(2,9);
+          const b = randInt(1,9);
+          // g(ax + b)
+          const A = g*a;
+          const B = g*b;
+          const correct = `${g}(${a}x+${b})`;
+          const choices = shuffle([
+            correct,
+            `${g}(${a}x-${b})`,
+            `${A}(x+${b})`,
+            `${g*a}(${a}x+${b})`
+          ]);
+          return makeMCQQ(
+            `حلّل إلى عوامل: ${A}x + ${B}`,
+            correct,
+            choices,
+            "التحليل بالعامل المشترك",
+            "نأخذ العامل المشترك خارج القوس.",
+            ["6x+9 = 3(2x+3)","10x+15 = 5(2x+3)"],
+            "اقسم كل حد على العامل المشترك.",
+            "أحسنت ✅",
+            "تأكد أن التوزيع يرجع لنفس العبارة."
+          );
+        } else {
+          const g = randInt(2,6);
+          const a = randInt(2,9);
+          const b = randInt(1,9);
+          // g x (a x + b) => (g*a)x^2 + (g*b)x
+          const A = g*a, B = g*b;
+          const correct = `${g}x(${a}x+${b})`;
+          const choices = shuffle([
+            correct,
+            `${g}(${a}x+${b})`,
+            `${A}x(x+${b})`,
+            `${g}x(${a}x-${b})`
+          ]);
+          return makeMCQQ(
+            `حلّل: ${A}x² + ${B}x`,
+            correct,
+            choices,
+            "التحليل (مشترك x)",
+            "العامل المشترك قد يكون x أيضًا.",
+            ["4x²+8x=4x(x+2)","6x²+9x=3x(2x+3)"],
+            "خذ x عاملًا مشتركًا ثم أكمل.",
+            "صحيح ✅",
+            "لا تنسَ x خارج القوس."
+          );
+        }
+      }
+    },
+    {
+      id:"8-4",
+      title:"البيانات والإحصاء (وسط/وسيط/منوال) + قراءة جدول",
+      objective:"حساب الوسط الحسابي والوسيط والمنوال لبيانات بسيطة.",
+      rule:"الوسط = مجموع القيم ÷ عددها. الوسيط: القيمة الوسطى بعد الترتيب. المنوال: الأكثر تكرارًا.",
+      examples:["بيانات: 2,2,3,7 → الوسط=3.5، المنوال=2، الوسيط=2.5"],
+      hint:"رتّب القيم أولًا للوسيط والمنوال.",
+      gen: ()=>{
+        const arr = [];
+        const n = randInt(4,6);
+        for(let i=0;i<n;i++) arr.push(randInt(1,9));
+        arr.sort((a,b)=>a-b);
+        const sum = arr.reduce((s,x)=>s+x,0);
+        const mean = sum / n;
+        const median = (n%2===1) ? arr[(n-1)/2] : (arr[n/2 - 1] + arr[n/2]) / 2;
+
+        // mode
+        const freq = {};
+        arr.forEach(x=>freq[x]=(freq[x]||0)+1);
+        let modeVal = arr[0], modeCount = 0;
+        for(const k in freq){
+          if(freq[k] > modeCount){
+            modeCount = freq[k];
+            modeVal = Number(k);
+          }
+        }
+
+        const mode = randInt(1,3);
+        if(mode===1){
+          const ans = mean.toFixed(2);
+          return makeMCQQ(
+            `بيانات: ${arr.join(", ")}\nما الوسط الحسابي (تقريب لمرتبتين)؟`,
+            ans,
+            makeDecimalChoices(Number(ans), 4, 2),
+            "الوسط الحسابي",
+            "الوسط = المجموع ÷ العدد.",
+            ["(2+3+5+6)/4=4","(1+1+3+5+10)/5=4"],
+            "اجمع ثم اقسم.",
+            "ممتاز ✅",
+            "انتبه للقسمة."
+          );
+        }
+        if(mode===2){
+          return makeInputQ(
+            `بيانات مرتبة: ${arr.join(", ")}\nما الوسيط؟`,
+            String(median),
+            "الوسيط",
+            "الوسيط هو القيمة الوسطى بعد الترتيب.",
+            ["1,2,3,9 → الوسيط=(2+3)/2=2.5","2,4,5,6,9 → الوسيط=5"],
+            "إذا كانت القيم زوجية خذ متوسط القيمتين الوسطيتين.",
+            "أحسنت ✅",
+            "تأكد أنك رتبت القيم."
+          );
+        }
+        return makeInputQ(
+          `بيانات: ${arr.join(", ")}\nما المنوال؟`,
+          String(modeVal),
+          "المنوال",
+          "المنوال هو الأكثر تكرارًا.",
+          ["2,2,3,7 → المنوال=2","1,4,4,4,5 → المنوال=4"],
+          "عدّ تكرار كل قيمة.",
+          "صحيح ✅",
+          "ابحث عن الرقم الأكثر تكرارًا."
+        );
+      }
+    }
+  ];
+
+  /* ===== ثالث متوسط (9) ===== */
+  CURRICULUM[9].stages = [
+    {
+      id:"9-1",
+      title:"المعادلات والمتباينات + التحقق",
+      objective:"حل معادلات ومتباينات خطية وتمثيل الحل لفظيًا.",
+      rule:"نفس قواعد المعادلات، لكن عند ضرب/قسمة المتباينة بعدد سالب نعكس الإشارة.",
+      examples:["x−3>5 → x>8","−2x ≤ 6 → x ≥ −3 (نعكس الإشارة)"],
+      hint:"عند القسمة على عدد سالب: اعكس الإشارة.",
+      gen: ()=>{
+        const mode = randInt(1,2);
+        if(mode===1){
+          const x = randInt(-8,8);
+          const c = randInt(-10,10);
+          const b = x + c;
+          const sign = shuffle([">", "<", "≥", "≤"])[0];
+          // صياغة: x + c sign b
+          // الحل يعتمد على b و c:
+          // x sign (b - c)
+          const ans = b - c;
+          return makeInputQ(
+            `حل المتباينة: x ${c>=0?"+":"−"} ${Math.abs(c)} ${sign} ${b}\nاكتب الجواب مثل: x ${sign} 3`,
+            `x ${sign} ${ans}`,
+            "المتباينات (نقل الحدود)",
+            "ننقل الحد الثابت للطرف الآخر بنفس القواعد.",
+            ["x+2>7 → x>5","x−4≤1 → x≤5"],
+            "انقل العدد للطرف الآخر بعكس الإشارة.",
+            "ممتاز ✅",
+            "لا تنسَ كتابة x مع الإشارة."
+          );
+        } else {
+          // -ax ≤ b (سالب) لتدريب عكس الإشارة
+          const a = randInt(2,6);
+          const x = randInt(-6,6);
+          const b = -a*x; // بحيث الحل صحيح
+          const sign = shuffle(["≤","≥"])[0];
+          // المتباينة: -a x sign b
+          // نقسم على -a => x (نعكس sign) sign' b/(-a) = x
+          // لكن نريد نتيجة x sign2 value (value = x)
+          const sign2 = (sign==="≤") ? "≥" : "≤";
+          return makeInputQ(
+            `حل المتباينة: ${-a}x ${sign} ${b}\nاكتب الجواب مثل: x ${sign2} ${x}`,
+            `x ${sign2} ${x}`,
+            "المتباينات (قسمة على سالب)",
+            "عند القسمة على عدد سالب نعكس الإشارة.",
+            ["-2x≤6 → x≥-3","-3x≥9 → x≤-3"],
+            "قسّم ثم اعكس الإشارة.",
+            "صحيح ✅",
+            "هذه أهم نقطة في المتباينات."
+          );
+        }
+      }
+    },
+    {
+      id:"9-2",
+      title:"التناسب المئوي (نسبة/زيادة/خصم) + تطبيقات",
+      objective:"حساب النسب المئوية والزيادة/الخصم بطريقة صحيحة.",
+      rule:"النسبة = (الجزء/الكل)×100%. الزيادة: الجديد = الأصل×(1 + النسبة). الخصم: الأصل×(1 − النسبة).",
+      examples:["20% من 50 = 10","خصم 10% من 10000 = 9000","زيادة 25% من 80 = 100"],
+      hint:"حوّل النسبة إلى كسر عشري: 15% = 0.15",
+      gen: ()=>{
+        const mode = randInt(1,3);
+        if(mode===1){
+          const total = randInt(40,200);
+          const part = randInt(10,total-5);
+          const ans = ((part/total)*100).toFixed(1);
+          return makeInputQ(
+            `ما نسبة ${part} من ${total} بالمئة؟ (قرب لعُشر)`,
+            ans,
+            "إيجاد النسبة المئوية",
+            "النسبة% = (الجزء ÷ الكل) × 100.",
+            ["25 من 50 = 50%","15 من 60 = 25%"],
+            "اقسم ثم اضرب 100.",
+            "أحسنت ✅",
+            "تأكد من الضرب بـ 100."
+          );
+        }
+        if(mode===2){
+          const orig = randInt(5000, 50000);
+          const pct = shuffle([5,10,15,20,25])[0];
+          const ans = Math.round(orig*(1 - pct/100));
+          return makeMCQQ(
+            `سعر سلعة ${orig} دينار. خصم ${pct}%. ما السعر بعد الخصم؟`,
+            String(ans),
+            makeNumericChoices(ans, 4),
+            "الخصم",
+            "السعر الجديد = الأصل × (1 − النسبة).",
+            ["خصم 10% يعني تدفع 90%","خصم 25% يعني تدفع 75%"],
+            "احسب المتبقي: 100%−النسبة.",
+            "ممتاز ✅",
+            "لا تطرح النسبة من الأصل مباشرة بدون تحويل."
+          );
+        }
+        // زيادة
+        const orig = randInt(5000, 50000);
+        const pct = shuffle([5,10,15,20,25])[0];
+        const ans = Math.round(orig*(1 + pct/100));
+        return makeMCQQ(
+          `كان الراتب ${orig} دينار. زيادة ${pct}%. كم يصبح الراتب؟`,
+          String(ans),
+          makeNumericChoices(ans, 4),
+          "الزيادة",
+          "الجديد = الأصل × (1 + النسبة).",
+          ["زيادة 20% يعني 120% من الأصل","زيادة 10% يعني 110%"],
+          "حوّل إلى 1 + (النسبة/100).",
+          "صحيح ✅",
+          "تأكد من إضافة النسبة لا طرحها."
+        );
+      }
+    },
+    {
+      id:"9-3",
+      title:"المعادلات التربيعية (مقدمة) + إكمال مربع/تحليل بسيط",
+      objective:"التعرّف على معادلات تربيعية بسيطة وحلها بالتحليل عندما يكون ذلك ممكنًا.",
+      rule:"إذا x^2 + bx + c = 0 وكان يمكن التحليل: (x+p)(x+q)=0 → الحل x=-p أو x=-q.",
+      examples:["x^2+5x+6=0 → (x+2)(x+3) → x=-2,-3","x^2-9=0 → (x-3)(x+3)"],
+      hint:"ابحث عن عددين مجموعهما b وحاصل ضربهما c.",
+      gen: ()=>{
+        // نبني معادلة قابلة للتحليل: (x+p)(x+q)=0
+        const p = randInt(-8,8);
+        const q = randInt(-8,8);
+        // تجنب الصفرين معًا
+        if(p===0 && q===0) return CURRICULUM[9].stages[2].gen();
+
+        const b = p+q;
+        const c = p*q;
+        // صيغة: x^2 + b x + c = 0
+        const bStr = (b===0) ? "" : (b>0 ? `+ ${b}x` : `- ${Math.abs(b)}x`);
+        const cStr = (c===0) ? "" : (c>0 ? `+ ${c}` : `- ${Math.abs(c)}`);
+        const eq = `x² ${bStr} ${cStr} = 0`.replace(/\s+/g," ").trim();
+
+        const ans1 = -p;
+        const ans2 = -q;
+        const answers = Array.from(new Set([ans1, ans2])).sort((a,b)=>a-b);
+
+        // نجعل السؤال اختيار متعدد: "أي مجموعة حلول صحيحة؟"
+        const correct = answers.length===2 ? `{${answers[0]}, ${answers[1]}}` : `{${answers[0]}}`;
+
+        const fake1 = `{${answers[0]}, ${answers.length===2 ? answers[1]+1 : answers[0]+1}}`;
+        const fake2 = `{${answers[0]-1}, ${answers.length===2 ? answers[1] : answers[0]}}`;
+        const fake3 = `{${-answers[0]}, ${answers.length===2 ? -answers[1] : -answers[0]}}`;
+
+        const choices = shuffle([correct, fake1, fake2, fake3]);
+
+        return makeMCQQ(
+          `حل بالتحليل (إن أمكن): ${eq}\nأي مجموعة حلول صحيحة؟`,
+          correct,
+          choices,
+          "المعادلة التربيعية بالتحليل",
+          "إذا (x+p)(x+q)=0 → x=-p أو x=-q.",
+          ["x²+5x+6=0 → {−2,−3}","x²−9=0 → {−3,3}"],
+          "ابحث عن عددين مجموعهما معامل x وحاصل ضربهما الحد الثابت.",
+          "ممتاز ✅",
+          "تحقق بالتعويض في المعادلة."
+        );
+      }
+    },
+    {
+      id:"9-4",
+      title:"الهندسة التحليلية (ميل/معادلة خط) مبسطة",
+      objective:"حساب الميل وفهم صيغة معادلة مستقيم بشكل مبسط.",
+      rule:"ميل المستقيم بين نقطتين: m = (y2−y1)/(x2−x1).",
+      examples:["(1,2) و(3,6): m=(6−2)/(3−1)=2","إذا الميل موجب يصعد المستقيم"],
+      hint:"اكتب فرق y على فرق x.",
+      gen: ()=>{
+        const x1 = randInt(-5,5);
+        let x2 = randInt(-5,5);
+        while(x2===x1) x2 = randInt(-5,5);
+        const y1 = randInt(-6,6);
+        const y2 = randInt(-6,6);
+
+        const num = y2 - y1;
+        const den = x2 - x1;
+        const simp = simplifyFraction(num, den);
+        const ans = fracToString(simp.n, simp.d);
+
+        const choices = shuffle([
+          ans,
+          fracToString(simplifyFraction(den,num).n, simplifyFraction(den,num).d),
+          fracToString(simplifyFraction(y1-y2, x2-x1).n, simplifyFraction(y1-y2, x2-x1).d),
+          fracToString(simplifyFraction(y2-y1, x1-x2).n, simplifyFraction(y2-y1, x1-x2).d),
+        ]).slice(0,4);
+
+        return makeMCQQ(
+          `احسب ميل المستقيم بين النقطتين (${x1},${y1}) و (${x2},${y2}):`,
+          ans,
+          choices,
+          "الميل بين نقطتين",
+          "m = (y2−y1)/(x2−x1) ثم نبسط.",
+          ["(1,2),(3,6) → m=2","(0,0),(2,4) → m=2"],
+          "فرق y على فرق x ثم بسّط.",
+          "أحسنت ✅",
+          "تأكد من ترتيب الطرح في البسط والمقام."
+        );
+      }
+    }
+  ];
+
+  const state = {
+    grade: null,
+    stageIndex: null,
+    stage: null,
+    question: null,
+    attemptsLeft: 3,
+    selectedChoice: null,
+    questionCountThisStage: 0,
+    challengeMode: false,
+    timer: 75,
+    timerId: null,
+    answeredCorrect: false
+  };
+
+  function defaultProgress(){
+    const p = { score:0, correctTotal:0, grade: null, grades:{}, mistakes: [] };
+    for(const g of Object.keys(CURRICULUM)){
+      p.grades[g] = {
+        unlockedStage: 0,
+        stageStats: CURRICULUM[g].stages.map(()=>({correct:0,total:0}))
+      };
+    }
+    return p;
+  }
+
+  function loadProgress(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return defaultProgress();
+      const parsed = JSON.parse(raw);
+      const base = defaultProgress();
+      const merged = {...base, ...parsed};
+
+      merged.grades = merged.grades || base.grades;
+      merged.mistakes = Array.isArray(merged.mistakes) ? merged.mistakes : [];
+
+      for(const g of Object.keys(base.grades)){
+        if(!merged.grades[g]) merged.grades[g] = base.grades[g];
+        if(typeof merged.grades[g].unlockedStage !== "number") merged.grades[g].unlockedStage = 0;
+        if(!Array.isArray(merged.grades[g].stageStats)) merged.grades[g].stageStats = base.grades[g].stageStats;
+
+        const need = CURRICULUM[g].stages.length;
+        if(merged.grades[g].stageStats.length < need){
+          while(merged.grades[g].stageStats.length < need) merged.grades[g].stageStats.push({correct:0,total:0});
+        } else if(merged.grades[g].stageStats.length > need){
+          merged.grades[g].stageStats = merged.grades[g].stageStats.slice(0,need);
+        }
+      }
+      return merged;
+    }catch(e){
+      return defaultProgress();
+    }
+  }
+  function saveProgress(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }
+  let progress = loadProgress();
+
+  const ui = {
+    grade: $("#uiGrade"),
+    stage: $("#uiStage"),
+    score: $("#uiScore"),
+    correct: $("#uiCorrect"),
+    stageGrid: $("#stageGrid"),
+    stagesTitle: $("#stagesTitle"),
+
+    screenMain: $("#screenMain"),
+    screenGame: $("#screenGame"),
+
+    tObjective: $("#tObjective"),
+    tRule: $("#tRule"),
+    tExamples: $("#tExamples"),
+    tExamplesNote: $("#tExamplesNote"),
+    hintPanel: $("#hintPanel"),
+    tHint: $("#tHint"),
+    tFeedbackGuide: $("#tFeedbackGuide"),
+
+    qPrompt: $("#qPrompt"),
+    mcqBox: $("#mcqBox"),
+    choices: $("#choices"),
+    inputBox: $("#inputBox"),
+    answerInput: $("#answerInput"),
+
+    btnCheck: $("#btnCheck"),
+    btnCheckMCQ: $("#btnCheckMCQ"),
+    mcqActions: $("#mcqActions"),
+
+    btnHint: $("#btnHint"),
+    btnNext: $("#btnNext"),
+    btnChange: $("#btnChange"),
+
+    feedbackBox: $("#feedbackBox"),
+    uiAttempts: $("#uiAttempts"),
+    uiQuestionNum: $("#uiQuestionNum"),
+    uiStageProgress: $("#uiStageProgress"),
+    stageProgressBar: $("#stageProgressBar"),
+
+    toggleChallenge: $("#toggleChallenge"),
+    timerBox: $("#timerBox"),
+    timer: $("#timer"),
+
+    btnHome: $("#btnHome"),
+    btnMistakes: $("#btnMistakes"),
+    btnBackStages: $("#btnBackStages"),
+    btnReset: $("#btnReset"),
+
+    mistakeModal: $("#mistakeModal"),
+    mistakesList: $("#mistakesList"),
+    btnCloseMistakes: $("#btnCloseMistakes"),
+    btnClearMistakes: $("#btnClearMistakes"),
+  };
+
+  function updateTopBar(){
+    ui.score.textContent = progress.score;
+    ui.correct.textContent = progress.correctTotal;
+    ui.grade.textContent = state.grade ? CURRICULUM[state.grade].name : "—";
+    ui.stage.textContent = (state.grade!=null && state.stageIndex!=null)
+      ? CURRICULUM[state.grade].stages[state.stageIndex].title
+      : "—";
+  }
+
+  function setTeacherPanel(q){
+    if(!q){
+      ui.tObjective.textContent = "اختر صفًا ووحدة لبدء اللعب.";
+      ui.tRule.textContent = "—";
+      ui.tExamples.innerHTML = "";
+      ui.tExamplesNote.textContent = "";
+      ui.hintPanel.style.display = "none";
+      ui.tHint.textContent = "—";
+      ui.tFeedbackGuide.textContent = "ستظهر بعد الإجابة.";
+      return;
+    }
+    ui.tObjective.textContent = q.objectiveTitle || "هدف الدرس";
+    ui.tRule.textContent = q.rule || "—";
+    ui.tExamples.innerHTML = "";
+    (q.examples || []).forEach(ex=>{
+      const li = document.createElement("li");
+      li.textContent = ex;
+      ui.tExamples.appendChild(li);
+    });
+    ui.tExamplesNote.textContent = "هذه أمثلة محلولة، والأسئلة تتغير لتمنحك تدريبًا كثيرًا.";
+    ui.tHint.textContent = q.hint || "—";
+    ui.tFeedbackGuide.textContent = "بعد الإجابة ستظهر ملاحظات تساعدك على التحسن.";
+  }
+
+  function showMain(){
+    stopTimer();
+    state.stage = null;
+    state.stageIndex = null;
+    state.question = null;
+    state.answeredCorrect = false;
+    ui.screenMain.style.display = "block";
+    ui.screenGame.style.display = "none";
+    ui.feedbackBox.style.display="none";
+    ui.btnNext.disabled = true;
+    ui.btnChange.disabled = true;
+    ui.hintPanel.style.display = "none";
+    setTeacherPanel(null);
+    updateTopBar();
+    renderStages();
+  }
+  function showGame(){ ui.screenMain.style.display="none"; ui.screenGame.style.display="block"; }
+
+  function pickGrade(g){
+    state.grade = String(g);
+    progress.grade = state.grade;
+    saveProgress();
+    updateTopBar();
+    renderStages();
+    toast(`تم اختيار ${CURRICULUM[state.grade].name}`);
+  }
+
+  function renderStages(){
+    ui.stageGrid.innerHTML = "";
+    if(!state.grade){
+      ui.stagesTitle.textContent = "الوحدات/المراحل (اختر الصف أولًا)";
+      return;
+    }
+    const gradeObj = CURRICULUM[state.grade];
+    ui.stagesTitle.textContent = `الوحدات/المراحل – ${gradeObj.name}`;
+
+    const unlocked = progress.grades[state.grade].unlockedStage ?? 0;
+
+    gradeObj.stages.forEach((st, idx)=>{
+      const stat = progress.grades[state.grade].stageStats[idx] || {correct:0,total:0};
+      const total = stat.total || 0;
+      const correct = stat.correct || 0;
+      const pct = total ? Math.round((correct/total)*100) : 0;
+
+      const wrap = document.createElement("div");
+      wrap.className = "stage-wrap";
+
+      const badge = document.createElement("div");
+      badge.className = `badge stage-badge ${idx>unlocked ? "lock" : (pct>=70 ? "good" : "warn")}`;
+      badge.textContent = idx>unlocked ? "🔒 مقفلة" : (total ? `⭐ ${pct}%` : "🟦 جديدة");
+
+      const stageDiv = document.createElement("div");
+      stageDiv.className = "stage" + (idx>unlocked ? " locked" : "");
+      stageDiv.setAttribute("role","button");
+      stageDiv.setAttribute("tabindex","0");
+      stageDiv.innerHTML = `
+        <div class="name">${st.title}</div>
+        <div class="meta">أسئلة كثيرة • 3 محاولات • حفظ التقدم</div>
+        <div class="progress" aria-label="تقدم الوحدة"><div class="bar" style="width:${pct}%"></div></div>
+      `;
+
+      const openStage = ()=> {
+        if(idx>unlocked){ toast("هذه الوحدة مقفلة. أكمل الوحدات السابقة لفتحها."); return; }
+        startStage(idx);
+      };
+      stageDiv.addEventListener("click", openStage);
+      stageDiv.addEventListener("keydown", (e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openStage(); } });
+
+      wrap.appendChild(badge);
+      wrap.appendChild(stageDiv);
+      ui.stageGrid.appendChild(wrap);
+    });
+  }
+
+  function startStage(idx){
+    state.stageIndex = idx;
+    state.stage = CURRICULUM[state.grade].stages[idx];
+    state.questionCountThisStage = 0;
+    state.challengeMode = ui.toggleChallenge.checked;
+    showGame();
+    nextQuestion();
+    updateTopBar();
+  }
+
+  function computeStagePct(){
+    const stat = progress.grades[state.grade].stageStats[state.stageIndex];
+    const total = stat.total || 0;
+    const correct = stat.correct || 0;
+    return total ? Math.round((correct/total)*100) : 0;
+  }
+  function updateStageProgressUI(){
+    const pct = computeStagePct();
+    ui.uiStageProgress.textContent = pct + "%";
+    ui.stageProgressBar.style.width = pct + "%";
+  }
+
+  function nextQuestion(){
+    stopTimer();
+    state.attemptsLeft = 3;
+    state.selectedChoice = null;
+    state.answeredCorrect = false;
+    ui.btnNext.disabled = true;
+    ui.btnChange.disabled = true;
+    ui.feedbackBox.style.display="none";
+    ui.feedbackBox.className = "feedback";
+    ui.hintPanel.style.display = "none";
+    ui.uiAttempts.textContent = state.attemptsLeft;
+
+    state.questionCountThisStage++;
+    ui.uiQuestionNum.textContent = state.questionCountThisStage;
+
+    const q = state.stage.gen();
+    q.objectiveTitle = q.objectiveTitle || state.stage.objective;
+    q.rule = q.rule || state.stage.rule;
+    q.examples = (q.examples && q.examples.length) ? q.examples : state.stage.examples;
+    q.hint = q.hint || state.stage.hint;
+    state.question = q;
+
+    ui.qPrompt.textContent = q.prompt;
+
+    if(q.kind === "mcq"){
+      ui.mcqBox.style.display = "block";
+      ui.mcqActions.style.display = "block";
+      ui.inputBox.style.display = "none";
+      ui.choices.innerHTML = "";
+      q.choices.forEach(ch=>{
+        const c = document.createElement("div");
+        c.className = "choice";
+        c.textContent = ch;
+        c.addEventListener("click", ()=>{
+          $$(".choice").forEach(x=>x.classList.remove("selected"));
+          c.classList.add("selected");
+          state.selectedChoice = ch;
+        });
+        ui.choices.appendChild(c);
+      });
+    } else {
+      ui.mcqBox.style.display = "none";
+      ui.mcqActions.style.display = "none";
+      ui.inputBox.style.display = "flex";
+      ui.answerInput.value = "";
+      ui.answerInput.focus();
+    }
+
+    setTeacherPanel(q);
+    updateStageProgressUI();
+
+    if(state.challengeMode){
+      ui.timerBox.style.display = "inline-flex";
+      startTimer(75);
+    }else{
+      ui.timerBox.style.display = "none";
+    }
+  }
+
+  function startTimer(seconds){
+    state.timer = seconds;
+    ui.timer.textContent = state.timer;
+    state.timerId = setInterval(()=>{
+      state.timer--;
+      ui.timer.textContent = state.timer;
+      if(state.timer <= 0){
+        stopTimer();
+        handleWrong("انتهى الوقت ⏱️ — جرّب مرة أخرى.");
+      }
+    }, 1000);
+  }
+  function stopTimer(){
+    if(state.timerId){
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function showFeedback(msg, kind){
+    ui.feedbackBox.textContent = msg;
+    ui.feedbackBox.style.display = "block";
+    ui.feedbackBox.className = "feedback " + (kind || "");
+    ui.tFeedbackGuide.textContent = msg;
+  }
+
+  function addMistakeRecord(){
+    const q = state.question;
+    if(!q || !state.grade || state.stageIndex==null) return;
+
+    const rec = {
+      when: Date.now(),
+      grade: state.grade,
+      gradeName: CURRICULUM[state.grade].name,
+      stageId: state.stage.id,
+      stageTitle: CURRICULUM[state.grade].stages[state.stageIndex].title,
+      prompt: q.prompt,
+      answer: String(q.answer),
+      hint: q.hint || ""
+    };
+
+    progress.mistakes = Array.isArray(progress.mistakes) ? progress.mistakes : [];
+    progress.mistakes.push(rec);
+    if(progress.mistakes.length > 30) progress.mistakes = progress.mistakes.slice(-30);
+    saveProgress();
+  }
+
+  function handleCorrect(){
+    stopTimer();
+    state.answeredCorrect = true;
+
+    progress.score += 10;
+    progress.correctTotal += 1;
+
+    const stat = progress.grades[state.grade].stageStats[state.stageIndex];
+    stat.total += 1;
+    stat.correct += 1;
+
+    // فتح الوحدات تدريجيًا: 70% أو 6 إجابات صحيحة
+    const pct = Math.round((stat.correct / stat.total) * 100);
+    const unlocked = progress.grades[state.grade].unlockedStage;
+    if((pct >= 70 || stat.correct >= 6) && state.stageIndex === unlocked){
+      progress.grades[state.grade].unlockedStage = Math.min(unlocked + 1, CURRICULUM[state.grade].stages.length - 1);
+    }
+
+    saveProgress();
+    updateTopBar();
+    updateStageProgressUI();
+
+    showFeedback(state.question.okFeedback || "إجابة صحيحة ✅", "good");
+    ui.btnNext.disabled = false;
+    ui.btnChange.disabled = true;
+    toast("أحسنت! +10 نقاط");
+  }
+
+  function handleWrong(extraMsg){
+    state.attemptsLeft -= 1;
+    ui.uiAttempts.textContent = state.attemptsLeft;
+
+    const stat = progress.grades[state.grade].stageStats[state.stageIndex];
+    stat.total += 1;
+    saveProgress();
+    updateStageProgressUI();
+    updateTopBar();
+
+    if(state.attemptsLeft <= 0){
+      stopTimer();
+      ui.btnChange.disabled = false;
+      ui.btnNext.disabled = false;
+
+      const ans = String(state.question.answer);
+      const msg = `${extraMsg ? (extraMsg + " — ") : ""}${state.question.badFeedback || "لم تكن الإجابة صحيحة."}\nالإجابة الصحيحة: ${ans}`;
+      showFeedback(msg, "bad");
+
+      ui.hintPanel.style.display = "block";
+      addMistakeRecord();
+      toast("وصلت إلى 3 محاولات. يمكنك تغيير السؤال.");
+      return;
+    }
+
+    if(state.attemptsLeft === 2){
+      ui.hintPanel.style.display = "block";
+    }
+    showFeedback((extraMsg ? extraMsg + "\n" : "") + (state.question.badFeedback || "حاول مرة أخرى."), "bad");
+  }
+
+  function submitAnswer(){
+    if(!state.question || state.answeredCorrect) return;
+
+    const q = state.question;
+
+    if(q.kind === "mcq"){
+      if(state.selectedChoice == null){
+        toast("اختر إجابة أولًا.");
+        return;
+      }
+      if(String(state.selectedChoice) === String(q.answer)){
+        handleCorrect();
+      } else {
+        handleWrong("إجابة غير صحيحة.");
+      }
+      return;
+    }
+
+    const val = normalizeDigits(ui.answerInput.value);
+    if(!val){
+      toast("اكتب إجابة أولًا.");
+      return;
+    }
+    if(isAnswerCorrect(q.answer, val)){
+      handleCorrect();
+    } else {
+      handleWrong("إجابة غير صحيحة.");
+    }
+  }
+
+  // Mistakes modal
+  function renderMistakes(){
+    const list = ui.mistakesList;
+    list.innerHTML = "";
+    const arr = (progress.mistakes || []).slice().reverse();
+
+    if(arr.length === 0){
+      const empty = document.createElement("div");
+      empty.className = "mitem";
+      empty.innerHTML = `<div class="meta">لا توجد أخطاء محفوظة حاليًا ✅</div>`;
+      list.appendChild(empty);
+      return;
+    }
+
+    arr.forEach((m, i)=>{
+      const div = document.createElement("div");
+      div.className = "mitem";
+      const when = new Date(m.when).toLocaleString("ar-IQ");
+      div.innerHTML = `
+        <div class="meta">
+          #${arr.length - i} • ${m.gradeName} • ${when}<br/>
+          الوحدة: <b>${m.stageTitle}</b>
+        </div>
+        <p class="q">${m.prompt}</p>
+        <div class="ans">✅ الإجابة الصحيحة: <b>${m.answer}</b><br/>💡 تلميح: ${m.hint || "—"}</div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  function openMistakes(){
+    ui.mistakeModal.style.display = "flex";
+    ui.mistakeModal.setAttribute("aria-hidden","false");
+    renderMistakes();
+  }
+  function closeMistakes(){
+    ui.mistakeModal.style.display = "none";
+    ui.mistakeModal.setAttribute("aria-hidden","true");
+  }
+
+  // Events
+  $$('button[data-grade]').forEach(b=>{
+    b.addEventListener("click", ()=> pickGrade(b.dataset.grade));
+  });
+
+  ui.btnHome.addEventListener("click", showMain);
+  ui.btnBackStages.addEventListener("click", showMain);
+
+  ui.btnReset.addEventListener("click", ()=>{
+    localStorage.removeItem(STORAGE_KEY);
+    progress = defaultProgress();
+    state.grade = null;
+    toast("تمت إعادة ضبط التقدم.");
+    showMain();
+    updateTopBar();
+  });
+
+  ui.toggleChallenge.addEventListener("change", ()=>{
+    toast(ui.toggleChallenge.checked ? "تم تفعيل وضع التحدي ⏱️" : "تم إيقاف وضع التحدي");
+  });
+
+  ui.btnCheck.addEventListener("click", submitAnswer);
+  ui.btnCheckMCQ.addEventListener("click", submitAnswer);
+  ui.answerInput.addEventListener("keydown", (e)=>{ if(e.key === "Enter") submitAnswer(); });
+
+  ui.btnNext.addEventListener("click", ()=> nextQuestion());
+
+  ui.btnChange.addEventListener("click", ()=>{
+    if(state.attemptsLeft > 0 && !state.answeredCorrect){
+      toast("زر تغيير السؤال يتفعّل تلقائيًا بعد 3 محاولات.");
+      return;
+    }
+    nextQuestion();
+  });
+
+  ui.btnHint.addEventListener("click", ()=>{
+    ui.hintPanel.style.display = (ui.hintPanel.style.display === "none") ? "block" : "none";
+  });
+
+  ui.btnMistakes.addEventListener("click", openMistakes);
+  ui.btnCloseMistakes.addEventListener("click", closeMistakes);
+  ui.btnClearMistakes.addEventListener("click", ()=>{
+    progress.mistakes = [];
+    saveProgress();
+    renderMistakes();
+    toast("تم مسح الأخطاء.");
+  });
+  ui.mistakeModal.addEventListener("click", (e)=>{ if(e.target === ui.mistakeModal) closeMistakes(); });
+  document.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && ui.mistakeModal.style.display === "flex") closeMistakes(); });
+
+  // Start
+  if(progress.grade && CURRICULUM[progress.grade]) state.grade = String(progress.grade);
+  updateTopBar();
+  renderStages();
+  setTeacherPanel(null);
+})();
+</script>
+</body>
+</html>
